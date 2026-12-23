@@ -1,0 +1,25 @@
+name: mem0
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant:/qdrant/storage
+
+  mcp:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    env_file: .env
+    ports:
+      - "${MEM0_BIND:-127.0.0.1}:8780:8780"
+    volumes:
+      - history:/data
+
+volumes:
+  qdrant:
+  history:

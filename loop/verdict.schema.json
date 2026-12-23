@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "CANNOT_VERIFY"] },
+          "evidence_or_gap": { "type": "string" }
+        },
+        "required": ["criterion", "status", "evidence_or_gap"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["rows"],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Codex coding loop for ~/projects/%i
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/projects/codex-starter/loop/codex-loop.sh %h/projects/%i
+TimeoutStartSec=8h
